@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VDC-Agent | ECCV 2026</title>
+  <meta name="description" content="VDC-Agent: When Video Detailed Captioners Evolve Themselves via Agentic Self-Reflection. ECCV 2026." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="#top">VDC-Agent</a>
+      <nav class="nav">
+        <a href="#highlights">Highlights</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <header class="title-block">
+      <h1 class="brand">VDC-Agent</h1>
+      <p class="subtitle">When Video Detailed Captioners Evolve Themselves via Agentic Self-Reflection</p>
+      <p class="authors">
+        Qiang Wang<sup>1</sup>,
+        Xinyuan Gao<sup>2</sup>,
+        Yuhang He<sup>1</sup>,
+        Jizhou Han<sup>1</sup>,
+        Jiangyang Li<sup>1</sup>,
+        Songlin Dong<sup>3,4</sup>,
+        Zhiheng Ma<sup>3,4,5</sup>,
+        Yihong Gong<sup>1,3</sup>
+      </p>
+      <ul class="affiliations">
+        <li><sup>1</sup> State Key Laboratory of Human-Machine Hybrid Augmented Intelligence, Xi'an Jiaotong University</li>
+        <li><sup>2</sup> Kuaishou Technology</li>
+        <li><sup>3</sup> Shenzhen University of Advanced Technology</li>
+        <li><sup>4</sup> Guangdong Provincial Key Laboratory of Computility Microelectronics</li>
+        <li><sup>5</sup> Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences</li>
+      </ul>
+      <p class="venue">ECCV 2026</p>
+      <div class="links">
+        <a href="https://arxiv.org/abs/2511.19436" target="_blank" rel="noopener">
+          <img class="icon" src="assets/arxiv.svg" alt="" width="16" height="16" />
+          Paper
+        </a>
+        <a href="https://github.com/vdcagent/vdcagent" target="_blank" rel="noopener">
+          <img class="icon" src="assets/github.svg" alt="" width="16" height="16" />
+          Code
+        </a>
+        <a href="https://huggingface.co/datasets/qwangcv/VDC-Agent-19K" target="_blank" rel="noopener">
+          <img class="icon" src="assets/huggingface.png" alt="" width="16" height="16" />
+          Dataset
+        </a>
+        <a href="https://huggingface.co/qwangcv/VDC-Agent-7B" target="_blank" rel="noopener">
+          <img class="icon" src="assets/huggingface.png" alt="" width="16" height="16" />
+          Model
+        </a>
+      </div>
+    </header>
+
+    <section id="highlights" class="section">
+      <h2>Highlights</h2>
+      <ul class="bullets">
+        <li><strong>Self-evolving captioner</strong> — closed loop of generation, principle-guided scoring, and prompt refinement; no human labels, no larger teacher models.</li>
+        <li><strong>VDC-Agent-19K</strong> — 18,886 preference pairs built automatically from unlabeled Cockatiel-4K videos.</li>
+        <li><strong>Curriculum DPO</strong> — train from large to small score gaps (easy → hard).</li>
+        <li><strong>VDC-Agent-7B</strong> — 49.08% Acc / 2.50 score on VDC (+5.13 Acc / +0.27 over Qwen2.5-VL-7B) at the same inference cost.</li>
+      </ul>
+    </section>
+
+    <section id="method" class="section">
+      <h2>Method</h2>
+      <p class="lead">
+        Module A runs agentic self-reflection on unlabeled videos; Module B turns caption–score trajectories into preference pairs; Module C fine-tunes with curriculum DPO.
+      </p>
+      <figure class="figure">
+        <img src="assets/framework.png" alt="Overview of VDC-Agent framework" width="1950" height="1108" />
+        <figcaption>Figure 1. Overview of VDC-Agent: agentic self-reflection, dataset construction, and curriculum DPO.</figcaption>
+      </figure>
+    </section>
+
+    <section id="results" class="section">
+      <h2>Results</h2>
+      <p class="lead">VDCscore on the VDC benchmark (Accuracy / Score). Higher is better.</p>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Camera</th>
+              <th>Short</th>
+              <th>Background</th>
+              <th>Main Object</th>
+              <th>Detailed</th>
+              <th>Average</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cockatiel-8B</td>
+              <td>42.25 / 2.19</td>
+              <td>44.01 / 2.27</td>
+              <td>43.89 / 2.26</td>
+              <td>43.85 / 2.26</td>
+              <td>44.00 / 2.27</td>
+              <td>43.60 / 2.25</td>
+            </tr>
+            <tr>
+              <td>AVC-DPO-7B</td>
+              <td>50.40 / 2.66</td>
+              <td>39.00 / 2.03</td>
+              <td>49.90 / 2.57</td>
+              <td>50.50 / 2.58</td>
+              <td>48.90 / 2.54</td>
+              <td>47.70 / 2.47</td>
+            </tr>
+            <tr>
+              <td>Qwen2.5-VL-7B</td>
+              <td>42.61 / 2.18</td>
+              <td>37.76 / 1.91</td>
+              <td>44.10 / 2.22</td>
+              <td>49.00 / 2.47</td>
+              <td>46.25 / 2.35</td>
+              <td>43.95 / 2.23</td>
+            </tr>
+            <tr class="ours">
+              <td>VDC-Agent-7B</td>
+              <td>50.52 / 2.67</td>
+              <td>39.49 / 1.99</td>
+              <td>51.93 / 2.62</td>
+              <td>53.23 / 2.65</td>
+              <td>50.21 / 2.55</td>
+              <td>49.08 / 2.50</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="citation" class="section">
+      <h2>Citation</h2>
+      <pre id="bibtex"><code>@article{vdcagent,
+  title={VDC-Agent: When Video Detailed Captioners Evolve Themselves via Agentic Self-Reflection},
+  author={Wang, Qiang and Gao, Xinyuan and He, Yuhang and Han, Jizhou and Li, Jiangyang and Dong, Songlin and Ma, Zhiheng and Gong, Yihong},
+  journal={arXiv preprint arXiv:2511.19436},
+  year={2025}
+}</code></pre>
+      <button type="button" class="copy-btn" id="copy-bib">Copy BibTeX</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Videos without captions from <a href="https://huggingface.co/datasets/Fr0zencr4nE/Cockatiel-4K" target="_blank" rel="noopener">Cockatiel-4K</a>. Paper: <a href="https://arxiv.org/abs/2511.19436" target="_blank" rel="noopener">arXiv:2511.19436</a>.</p>
+  </footer>
+
+  <script>
+    document.getElementById("copy-bib").addEventListener("click", async function () {
+      const text = document.getElementById("bibtex").innerText.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        this.textContent = "Copied";
+        setTimeout(() => (this.textContent = "Copy BibTeX"), 1500);
+      } catch (e) {
+        this.textContent = "Select text to copy";
+      }
+    });
+  </script>
+</body>
+</html>
